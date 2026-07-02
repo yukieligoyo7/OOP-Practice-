@@ -1,0 +1,165 @@
+import java.util.Scanner;
+public class OopPrac1 {
+    
+    public static void main(String[] args) {
+        gameInfo();
+    }
+    
+    public static void gameInfo() {
+        try{
+        Scanner s = new Scanner(System.in);
+        System.out.print("Enter time to use game info: ");
+        int info = s.nextInt();
+         s.nextLine();
+            for (int i = 0; i < info; i++) {
+             System.out.println("\nRPG Game");   
+             System.out.println("-----Game Info User No. " + (i + 1) + "-----");
+            System.out.print("Enter your name: ");
+            String name = s.nextLine();
+            System.out.print("Enter your age: ");
+            int age = s.nextInt();   
+            s.nextLine();    
+            System.out.print("Enter your gender(male/female): ");
+            String gender = s.nextLine();
+            System.out.print("Enter your role(Warrior, Archer, Assassin, Mage): ");    
+            String role = s.nextLine();
+            RPG roleShow;
+                while (true) {
+                if(role.equalsIgnoreCase("Warrior"))  {
+                roleShow = new Warrior(name, age, gender);
+                break;    
+               } else if(role.equalsIgnoreCase("Archer"))  {
+                roleShow = new Archer(name, age, gender);
+                break;
+               }  else if(role.equalsIgnoreCase("Assassin"))  {
+                roleShow = new Assassin(name, age, gender);
+                break;
+                
+               }   else if(role.equalsIgnoreCase("Mage"))  {
+                roleShow = new Mage(name, age, gender);
+                break;
+               }  else {
+                   System.out.println("Invalid Input!. Try Again.\n");
+                   System.out.print("Enter your role(Warrior, Archer, Assassin, Mage): ");    
+                   role = s.nextLine();
+               }
+                
+                
+                 }
+                
+                System.out.println("-----Finalized Game Info-----\n");
+                RPG user = roleShow;
+                user.displayName();
+                user.displayAge();
+                user.displayGender();
+                roleShow.displayRole();
+                }
+              
+            
+        } catch (Exception e){
+            System.out.println("Invalid input!");
+        }
+    }
+    
+    
+        
+    }
+
+
+class RPG {
+    
+    protected String name;
+    protected int age;
+    protected String gender;
+    protected String role;
+    
+    public RPG(String name, int age, String gender) {
+        this.name = name;
+        this.age = age;
+        this.gender = gender;
+    }
+    
+     public RPG(String name, int age) {
+        this.name = name;
+        this.age = age;
+        
+    }
+        public void displayName() {
+            System.out.println("Name: " + this.name);
+        }
+        
+         public void displayAge() {
+            System.out.println("Age: " + this.age);
+        }
+        
+         public void displayGender() {
+             if (this.gender.equalsIgnoreCase("Male")) {
+                 System.out.println("Gender: " + this.gender);
+                 
+             } else if(this.gender.equalsIgnoreCase("Female")) {
+                 System.out.println("Gender: " + this.gender);
+             }
+             else {
+                 System.out.println("None");
+             }
+        }
+    
+        public void displayRole() {
+            System.out.println("your role?");
+        }
+    
+    
+    
+    
+}
+
+class Warrior extends RPG {
+    public Warrior(String name, int age, String gender){
+        super(name, age, gender);
+    }
+    
+     @Override
+     public void displayRole() {
+            System.out.println("Welcome to RPG as a Warrior");
+        }
+    
+}
+
+class Archer extends RPG {
+    
+      public Archer(String name, int age, String gender){
+        super(name, age, gender);
+    }
+    
+    @Override
+     public void displayRole() {
+            System.out.println("Welcome to RPG as a Archer");
+        }
+    
+    
+    
+}
+
+class Assassin extends RPG {
+      public Assassin(String name, int age, String gender){
+        super(name, age, gender);
+    }
+    
+    @Override
+     public void displayRole() {
+            System.out.println("Welcome to RPG as an Assassin ");
+        }
+    
+}
+
+class Mage extends RPG {
+      public Mage(String name, int age, String gender) {
+        super(name, age, gender);
+    }
+    
+    @Override
+     public void displayRole() {
+            System.out.println("Welcome to RPG as a Mage");
+        }
+    
+}
